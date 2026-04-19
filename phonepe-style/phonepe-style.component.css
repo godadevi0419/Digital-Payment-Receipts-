@@ -1,0 +1,102 @@
+.payment-form {
+  max-width: 400px;
+  margin: 40px auto;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background-color: #fdfdfd;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.payment-form h2 {
+  text-align: center;
+  color: #4A148C;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Specific buttons */
+.generate { background-color: #4A148C; }
+.download { background-color: #6A1B9A; }
+.whatsapp { background-color: #25D366; }
+.sms { background-color: #FFA000; }
+.gmail { background-color: #D44638; }
+
+#receiptContainer {
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  background-color: #fff;
+  margin-bottom: 20px;
+}
+
+#receiptContainer h3 {
+  text-align: center;
+  color: #4A148C;
+  margin-bottom: 12px;
+}
+
+.share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* --- Loader spinner --- */
+.loader {
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #4A148C;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 10px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loader-text {
+  text-align: center;
+  color: #4A148C;
+  margin-bottom: 12px;
+  font-weight: bold;
+}

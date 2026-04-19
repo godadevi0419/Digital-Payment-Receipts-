@@ -1,0 +1,80 @@
+<div class="payment-form">
+  <h2>Send Payment</h2>
+
+  <!-- Sender Details -->
+  <div class="form-group">
+    <label>Sender Name:</label>
+    <input type="text" [(ngModel)]="senderName" placeholder="Enter your name" />
+  </div>
+
+  <div class="form-group">
+    <label>Sender Phone:</label>
+    <input type="text" [(ngModel)]="senderPhone" placeholder="Enter sender phone" />
+  </div>
+
+  <!-- Recipient Details -->
+  <div class="form-group">
+    <label>Recipient Name:</label>
+    <input type="text" [(ngModel)]="recipientName" placeholder="Enter recipient name" />
+  </div>
+
+  <div class="form-group">
+    <label>Recipient Phone:</label>
+    <input type="text" [(ngModel)]="recipientPhone" placeholder="Enter recipient phone" />
+  </div>
+
+  <!-- Recipient Email -->
+  <div class="form-group">
+    <label>Recipient Email:</label>
+    <input type="email" [(ngModel)]="recipientEmail" placeholder="Enter recipient email" />
+    <small style="color: #555; font-size: 12px;">
+      Enter the correct email if you want to send the receipt via email.
+    </small>
+  </div>
+
+  <!-- Amount -->
+  <div class="form-group">
+    <label>Amount (₹):</label>
+    <input type="number" [(ngModel)]="amount" placeholder="Enter amount" />
+  </div>
+
+  <!-- Generate Receipt -->
+  <button (click)="sendPayment()" class="generate" [disabled]="isGenerating">
+    {{ isGenerating ? 'Generating...' : 'Send Payment & Generate Receipt' }}
+  </button>
+
+  <!-- Loader & Timer -->
+  <div *ngIf="isGenerating" class="loader-text">
+    <div class="loader"></div>
+    <p>Generating receipt... ⏳</p>
+    <p>Time elapsed: {{ generationTime }} seconds</p>
+  </div>
+
+  <!-- Receipt Preview -->
+  <div #receiptContainer id="receiptContainer" [style.display]="receiptImage ? 'block' : 'none'">
+    <h3>Payment Receipt</h3>
+    <p><strong>Date:</strong> {{ paymentDate }}</p>
+    <p><strong>From:</strong> {{ senderName }} ({{ senderPhone }})</p>
+    <p><strong>To:</strong> {{ recipientName }} ({{ recipientPhone }})</p>
+    <p><strong>Amount:</strong> ₹{{ amount }}</p>
+    <div *ngIf="qrCodeDataUrl" style="text-align: center; margin-top: 12px;">
+      <img [src]="qrCodeDataUrl" alt="QR Code" />
+    </div>
+  </div>
+
+  <!-- Share Buttons -->
+  <div class="share-buttons">
+    <button (click)="downloadReceipt()" [disabled]="!receiptImage || isGenerating" class="download">
+      Download
+    </button>
+    <button (click)="shareWhatsApp()" [disabled]="!receiptImage || !recipientPhone || isGenerating" class="whatsapp">
+      WhatsApp
+    </button>
+    <button (click)="shareSMS()" [disabled]="!receiptImage || !recipientPhone || isGenerating" class="sms">
+      SMS
+    </button>
+    <button (click)="sendGmail()" [disabled]="!receiptImage || !recipientEmail || isGenerating" class="gmail">
+      Send via Gmail (with link)
+    </button>
+  </div>
+</div>
